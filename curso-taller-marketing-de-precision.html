@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop: Marketing de Precisión con Momentum Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Identidad Visual: Minimalista/Futurista (Sin Negro) */
+        :root {
+            --color-night-blue: #0A192F; /* Base Oscura */
+            --color-card-dark: #112240;  /* Fondo de Tarjetas */
+            --color-gold: #FBBF24;      /* Acento Dorado (Momentum) */
+            --color-neon-mint: #34D399; /* Acento IA/Datos (Futurista) */
+            --color-whatsapp-green: #25D366; /* Color WhatsApp */
+            --color-text-light: #F0F8FF; /* Texto Principal */
+            --color-text-muted: #94A3B8;  /* Texto Secundario */
+            --font-main: 'Inter', sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-night-blue);
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+        .hero {
+            background: radial-gradient(circle, #112240 0%, var(--color-night-blue) 70%);
+        }
+        .highlight-gold { color: var(--color-gold); }
+        .highlight-mint { color: var(--color-neon-mint); }
+
+        .cta-button {
+            background-color: var(--color-gold);
+            color: var(--color-night-blue);
+            font-weight: 700;
+            padding: 16px 32px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+        .cta-button:hover {
+            background-color: #FCD34D;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+        }
+        /* Botón WhatsApp */
+        .whatsapp-button {
+             background-color: var(--color-whatsapp-green);
+             color: white;
+             font-weight: 700;
+             padding: 10px 20px;
+             border-radius: 25px;
+             transition: all 0.3s ease;
+             display: inline-flex;
+             align-items: center;
+             text-align: center;
+             border: none;
+             cursor: pointer;
+             margin-top: 10px;
+        }
+        .whatsapp-button i {
+            margin-right: 8px;
+        }
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .limited-slots-badge {
+            background-color: var(--color-neon-mint);
+            color: var(--color-night-blue);
+            font-weight: 900;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .syllabus-card {
+            background-color: var(--color-card-dark);
+            border: 1px solid #1e2d4d;
+            border-left: 4px solid var(--color-gold);
+            padding: 24px;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .syllabus-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        /* Ajuste para lista de herramientas */
+        .tool-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        .tool-list li {
+            font-size: 0.85em; /* Tamaño más pequeño */
+            color: var(--color-text-muted); /* Color secundario */
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .tool-list li i {
+            color: var(--color-neon-mint); /* Icono color menta */
+            margin-right: 8px;
+            width: 16px; /* Ancho fijo para alineación */
+            text-align: center;
+        }
+
+        .bonus-card {
+            background-color: var(--color-card-dark);
+            border: 1px solid #1e2d4d;
+            border-top: 4px solid var(--color-neon-mint);
+            padding: 24px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+        .instructor-card {
+            background-color: var(--color-card-dark);
+            border: 1px solid #1e2d4d;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+        .instructor-card img {
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 16px auto;
+            border: 3px solid var(--color-gold);
+            object-fit: cover;
+        }
+        .testimonial-card {
+             background-color: var(--color-card-dark);
+             padding: 24px;
+             border-radius: 8px;
+             border: 1px solid rgba(251, 191, 36, 0.2); /* Borde dorado tenue */
+             position: relative;
+        }
+        .testimonial-card img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 16px;
+            border: 2px solid rgba(251, 191, 36, 0.5);
+            object-fit: cover;
+        }
+        .check-list li {
+           padding-left: 1.5em;
+           position: relative;
+        }
+        .check-list li::before {
+            content: '✓';
+            color: var(--color-neon-mint);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="hero text-center py-20 px-6">
+        <div class="container mx-auto max-w-3xl">
+            <span class="limited-slots-badge">
+                <i class="fas fa-users"></i> SÓLO 10 CUPOS DISPONIBLES
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black mt-6 mb-4">
+                Workshop: <span class="highlight-gold">Marketing de Precisión</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8">
+                Domina un sistema de trabajo ágil con 20 micro-herramientas.
+                <span class="font-bold">8 horas de taller sincrónico</span>
+                con acceso directo al creador de la Momentum Suite.
+            </p>
+            <a href="#inscribirse" class="cta-button text-lg">
+                <i class="fas fa-bolt"></i> Reservar mi Cupo Ahora
+            </a>
+            <p class="text-sm text-gray-400 mt-4">Acceso inmediato a la comunidad premium CONECTA al inscribirte.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-5xl px-6 py-16">
+
+        <section class="mb-16">
+            <div class="bg-gray-800 bg-opacity-30 p-8 rounded-lg text-center">
+                <h2 class="text-3xl font-bold mb-4 highlight-gold">¿Te sientes frustrado por...?</h2>
+                <ul class="text-lg text-gray-300 space-y-2 max-w-2xl mx-auto check-list text-left">
+                    <li>Lanzar campañas basadas en la "intuición" y no en datos sólidos.</li>
+                    <li>Pagar por plataformas "todo-en-uno" lentas y costosas que solo usas al 10%.</li>
+                    <li>Ver cómo tu competencia te gana con análisis y ejecución más rápidos.</li>
+                    <li>Sentir que tus pruebas A/B fallan por no tener rigor científico.</li>
+                </ul>
+                <p class="text-xl font-bold mt-6">
+                    Este workshop te enseña a operar con <span class="highlight-mint">agilidad y rigor científico</span>, usando herramientas precisas para cada tarea de marketing.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-4xl font-black text-center mb-12">
+                Conoce a tu <span class="highlight-gold">Instructor</span>
+            </h2>
+             <div class="instructor-card max-w-3xl mx-auto">
+                 <img src="Imagen de WhatsApp 2025-10-27 a las 11.10.29_1d0d8a31.jpg" alt="Cristian Jofré Donoso">
+                 <h3 class="text-3xl font-bold highlight-gold mb-2">Cristian Jofré Donoso</h3>
+                 <p class="text-sm text-gray-400 mb-4">
+                     Licenciado en Comunicación Social | Máster en Marketing Digital y Analítica Web | Diplomado en Planificación y Control de Gestión | Diplomado en Coaching y Gestión de Equipos
+                 </p>
+                 <p class="text-lg text-gray-300 mb-6">Estratega Digital | Creador de Momentum Suite</p>
+
+                 <ul class="text-left text-gray-300 space-y-3 check-list max-w-xl mx-auto mb-6">
+                     <li>Más de 10 años como CEO y Director, experto en <strong>aceleración de crecimiento y transformación digital</strong>.</li>
+                     <li>Ha dirigido más de <strong>500 proyectos digitales</strong> y liderado +222 campañas estratégicas con resultados medibles (+29% adquisición de clientes).</li>
+                     <li>Experto en integrar <strong>IA y Marketing Digital (SEO, CRO)</strong> para impulsar el rendimiento.</li>
+                     <li><strong>Creador de la Momentum Suite</strong> y del ecosistema DE CERO A CIEN (+150 herramientas propias).</li>
+                     <li>Speaker, Relator y Mentor en IA, Marketing y Estrategia.</li>
+                 </ul>
+                 <p class="text-gray-400 italic">"Mi misión es democratizar el acceso a herramientas de marketing de precisión. En este workshop, no solo aprenderás a usar la Momentum Suite, aprenderás un sistema de trabajo ágil basado en datos."</p>
+             </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-4xl font-black text-center mb-12">
+                Un Taller <span class="highlight-gold">100% Práctico</span> de 8 Horas (Sincrónico)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="syllabus-card">
+                    <span class="text-sm font-bold highlight-gold">SESIÓN 1 (2 Horas)</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Fundación Estratégica</h3>
+                    <p class="text-gray-300 mb-4">De la idea al plan. Define tu Buyer Persona, mapea su viaje y crea un plan de contenidos basado en la intención de búsqueda real.</p>
+                    <p class="text-xs font-semibold text-gray-400 mb-2">Herramientas que Dominarás:</p>
+                    <ul class="tool-list">
+                        <li><i class="fas fa-user-circle"></i> Generador de Personas</li>
+                        <li><i class="fas fa-map-signs"></i> Mapeador de Viaje del Cliente</li>
+                        <li><i class="fas fa-search"></i> Visualizador de Intención</li>
+                        <li><i class="fas fa-bullseye"></i> Simulador de Titulares</li>
+                        <li><i class="fas fa-share-alt"></i> Asistente de Contenido Social</li>
+                    </ul>
+                </div>
+                <div class="syllabus-card">
+                    <span class="text-sm font-bold highlight-gold">SESIÓN 2 (2 Horas)</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">La Máquina de Conversión</h3>
+                    <p class="text-gray-300 mb-4">Construye el motor de tu campaña. Aprende a justificar el ROI, rastrear cada clic con UTMs sin error y optimizar tus CTAs y Pruebas de Confianza (CRO).</p>
+                    <p class="text-xs font-semibold text-gray-400 mb-2">Herramientas que Dominarás:</p>
+                     <ul class="tool-list">
+                        <li><i class="fas fa-calculator"></i> Calculadora de ROI</li>
+                        <li><i class="fas fa-link"></i> Generador de UTM</li>
+                        <li><i class="fas fa-mouse-pointer"></i> Optimizador de CTA</li>
+                        <li><i class="fas fa-shield-alt"></i> Generador de Confianza</li>
+                    </ul>
+                </div>
+                <div class="syllabus-card">
+                    <span class="text-sm font-bold highlight-gold">SESIÓN 3 (2 Horas)</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Rigor Científico y Agilidad</h3>
+                    <p class="text-gray-300 mb-4">Toma decisiones con datos. Analiza a tu competencia, calcula el tamaño de muestra de tus Test A/B y gestiona tu trabajo en un tablero ágil Kanban.</p>
+                    <p class="text-xs font-semibold text-gray-400 mb-2">Herramientas que Dominarás:</p>
+                     <ul class="tool-list">
+                        <li><i class="fas fa-binoculars"></i> Analizador de Competencia</li>
+                        <li><i class="fas fa-vials"></i> Calculadora de Muestra A/B</li>
+                        <li><i class="fas fa-palette"></i> Selector de Paleta de Colores</li>
+                        <li><i class="fas fa-calendar-alt"></i> Calendario Ágil</li>
+                    </ul>
+                </div>
+                <div class="syllabus-card">
+                    <span class="text-sm font-bold highlight-gold">SESIÓN 4 (2 Horas)</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Optimización Avanzada (IA y Calidad)</h3>
+                    <p class="text-gray-300 mb-4">Aplica la capa de IA para afinar tu marketing. Genera ganchos virales, analiza el "cóctel emocional" de tus textos, segmenta audiencias (RFM) y asegura la calidad total de la experiencia.</p>
+                     <p class="text-xs font-semibold text-gray-400 mb-2">Herramientas que Dominarás:</p>
+                     <ul class="tool-list">
+                        <li><i class="fas fa-video"></i> Generador de Hooks</li>
+                        <li><i class="fas fa-brain"></i> Analizador Emocional</li>
+                        <li><i class="fas fa-users-cog"></i> Segmentador RFM</li>
+                        <li><i class="fas fa-glasses"></i> Analizador de Legibilidad</li>
+                        <li><i class="fas fa-envelope-open-text"></i> Simulador de Email</li>
+                        <li><i class="fas fa-bullhorn"></i> Rastreador de Menciones</li>
+                        <li><i class="fas fa-lightbulb"></i> Identificador de Tendencias</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+         <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 highlight-gold">Detalles del Workshop</h2>
+            <div class="bg-gray-800 bg-opacity-30 p-8 rounded-lg max-w-2xl mx-auto text-lg space-y-4">
+                <p><i class="fas fa-calendar-alt highlight-mint mr-2 w-5 text-center"></i><strong>Fechas:</strong> Martes 2, Jueves 4, Martes 9 y Jueves 11 de Diciembre, 2025.</p>
+                <p><i class="fas fa-clock highlight-mint mr-2 w-5 text-center"></i><strong>Horario:</strong> 20:00 a 22:00 hrs (Hora de Chile).</p>
+                <p><i class="fas fa-video highlight-mint mr-2 w-5 text-center"></i><strong>Plataforma:</strong> Sesiones en vivo vía Google Meet, a través de la plataforma DE CERO A CIEN.</p>
+                <p><i class="fas fa-certificate highlight-mint mr-2 w-5 text-center"></i><strong>Certificación:</strong> Incluye Certificado de Participación Digital al completar el workshop.</p>
+                 <p><i class="fas fa-film highlight-mint mr-2 w-5 text-center"></i><strong>Grabaciones:</strong> Todas las sesiones serán grabadas y tendrás acceso posterior a ellas.</p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-4xl font-black text-center mb-12">
+                Tu Inscripción Incluye <span class="highlight-mint">3 Bonos Exclusivos</span> de Alto Valor
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bonus-card text-center">
+                    <i class="fas fa-rocket text-4xl highlight-mint mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Acceso Anual a Momentum Suite</h4>
+                    <p class="text-gray-300 flex-grow">Acceso completo por 1 año a las 20 micro-herramientas que dominarás en el workshop. Aplica lo aprendido inmediatamente. (Valor $49.9 USD)</p>
+                </div>
+                <div class="bonus-card text-center">
+                    <i class="fas fa-book-open text-4xl highlight-mint mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Acceso Vitalicio al Kit Esencial</h4>
+                    <p class="text-gray-300 flex-grow">Desbloquea la biblioteca de recursos digitales (Google Workspace, Habilidades Blandas, Data Analytics, BI, SEO, Marca Empleadora, Ventas B2B) y todas las futuras actualizaciones. (Valor $10 USD, Acceso Vitalicio)</p>
+                </div>
+                <div class="bonus-card text-center">
+                    <i class="fas fa-network-wired text-4xl highlight-mint mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Acceso a Comunidad CONECTA</h4>
+                    <p class="text-gray-300 flex-grow">Únete al campus digital premium "DE CERO A CIEN CONECTA". Accede a foros, contenido exclusivo, eventos con mentores y una red de estrategas. (Valor Incalculable)</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-4xl font-black text-center mb-12">Lo que dicen <span class="highlight-gold">quienes han trabajado</span> con Cristian</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left text-gold text-3xl opacity-20 absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-4 z-10 relative">"Cristian tiene una habilidad única para simplificar lo complejo. Sus estrategias de marketing digital nos dieron claridad y resultados tangibles en Xtreme Clean."</p>
+                    <div class="flex items-center mt-4">
+                        <img src="Juan Carlos Inga.jpeg" alt="Juan Carlos Inga" class="testimonial-image">
+                        <div>
+                            <p class="font-bold text-white">Juan Carlos Inga</p>
+                            <p class="text-sm text-gray-400">Gerente de Xtreme Clean</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                     <i class="fas fa-quote-left text-gold text-3xl opacity-20 absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-4 z-10 relative">"Las mentorías con Cristian siempre aportan valor práctico. Sus consejos sobre marketing y estrategia digital son aplicables directamente al negocio, como lo hemos visto en Cuoco Pazzo."</p>
+                    <div class="flex items-center mt-4">
+                        <img src="Imagen de WhatsApp 2025-10-26 a las 10.37.32_07c6fe60.jpg" alt="Paola Murga" class="testimonial-image">
+                        <div>
+                            <p class="font-bold text-white">Paola Murga</p>
+                            <p class="text-sm text-gray-400">Gerente de Cuoco Pazzo Restaurant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                     <i class="fas fa-quote-left text-gold text-3xl opacity-20 absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-4 z-10 relative">"Trabajar con Cristian es sinónimo de estrategia y eficiencia. Su enfoque basado en datos y herramientas ágiles ha sido clave para optimizar nuestras campañas en Trident Group."</p>
+                    <div class="flex items-center mt-4">
+                        <img src="Imagen de WhatsApp 2025-10-26 a las 10.39.08_49a63608.jpg" alt="Alex Rivas" class="testimonial-image">
+                        <div>
+                            <p class="font-bold text-white">Alex Rivas</p>
+                            <p class="text-sm text-gray-400">Gerente en Trident Group Chile</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                     <i class="fas fa-quote-left text-gold text-3xl opacity-20 absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-4 z-10 relative">"Cristian no solo tiene una visión estratégica clara, sino que te entrega las herramientas para ejecutarla. Su guía ha sido invaluable para el crecimiento de Dreamoms."</p>
+                    <div class="flex items-center mt-4">
+                        <img src="Imagen de WhatsApp 2025-10-26 a las 10.35.36_f6b98947.jpg" alt="Claudia Guerra" class="testimonial-image">
+                        <div>
+                            <p class="font-bold text-white">Claudia Guerra</p>
+                            <p class="text-sm text-gray-400">Fundadora y CEO de Dreamoms</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="inscribirse" class="text-center bg-gray-800 bg-opacity-30 p-12 rounded-lg">
+            <h2 class="text-3xl font-black mb-4">
+                Elige Precisión. Elige Agilidad. <span class="highlight-gold">Deja de Adivinar.</span>
+            </h2>
+            <p class="text-xl text-gray-300 mb-6 max-w-2xl mx-auto">
+                Solo 10 personas tendrán acceso a esta capacitación sincrónica intensiva de 8 horas. Aprende el sistema directamente del creador, domina las herramientas y obtén feedback en vivo.
+            </p>
+            <div class="text-5xl font-bold highlight-mint mb-8">99.900 <span class="text-2xl text-gray-300">CLP</span></div>
+            <a href="#" class="cta-button text-xl">
+                <i class="fas fa-lock"></i> ¡Quiero Mi Cupo Ahora!
+            </a>
+            <p class="text-sm text-gray-400 mt-4">(Pago seguro. Acceso instantáneo a la comunidad y bonos al inscribirte)</p>
+             <p class="text-xs text-gray-500 mt-2">Al hacer clic, serás redirigido a nuestra plataforma de pago seguro.</p>
+        </section>
+    </main>
+
+    <footer class="text-center py-10 border-t border-gray-800">
+        <p class="text-gray-400">&copy; 2025 - Momentum Suite Workshops | Una iniciativa de DE CERO A CIEN.</p>
+         <p class="text-sm text-gray-500 mt-2">Impartido por Mag. Cristian Jofré Donoso.</p>
+         <a href="https://wa.me/TUNUMERODEWHATSAPP?text=Hola,%20quiero%20más%20información%20sobre%20el%20Workshop%20Marketing%20de%20Precisión" target="_blank" class="whatsapp-button">
+            <i class="fab fa-whatsapp"></i> ¿Tienes Dudas? Contáctanos por WhatsApp
+         </a>
+         <p class="text-xs text-gray-600 mt-2">Reemplaza 'TUNUMERODEWHATSAPP' con tu número real, incluyendo código de país.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+</body>
+</html>
